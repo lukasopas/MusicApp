@@ -1,0 +1,403 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+}
+
+.navbar {
+  width: 220px;
+  height: 100vh;
+  flex-shrink: 0;
+  background: #111;
+  padding: 20px;
+  box-sizing: border-box;
+  flex-direction: column;
+}
+.navbar-link {
+  display: block;
+  color: #fff;
+  background: #252525;
+  text-decoration: none;
+  margin-bottom: 15px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+
+  text-align: left;
+  padding-left: 15px;
+  width: 150px;
+  box-sizing: border-box;
+
+}
+.logout-btn {
+  background-color: #646cff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+
+  padding-left: 15px;
+  width: 150px;
+  box-sizing: border-box;
+}
+.logout-btn:hover {
+  background-color: #f92a2a;
+}
+
+.login-btn {
+  background-color: #f92a2a;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+
+  padding-left: 15px;
+  width: 150px;
+  box-sizing: border-box;
+}
+
+
+.feed-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.main-page {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  width: 100vw;
+  height: 100vh;
+}
+
+.profile-page {
+  display: flex;
+  width: 100vw;
+  min-height: 100vh;
+  background-color: 73737;
+  color: #fffffe;
+  overflow: hidden;
+}
+
+.profile-content {
+  width: min(900px, 100%);
+  overflow-y: auto;
+  padding: 72px clamp(24px, 7vw, 96px);
+  box-sizing: border-box;
+}
+
+.profile-header {
+  padding-bottom: 44px;
+  border-bottom: 1px solid #3e3e3e;
+}
+
+.profile-eyebrow {
+  margin: 0 0 18px;
+  color: #646cff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.profile-header h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+  line-height: 1;
+}
+
+.profile-username,
+.profile-bio {
+  color: #9b9b9b;
+}
+
+.profile-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 30px 0;
+  color: #b3b1b1;
+}
+
+.profile-stats strong {
+  display: block;
+  color: #d0d0cf;
+  font-size: 1.35rem;
+}
+
+.profile-follow-button {
+  background: #ef6f5f;
+  color: #180c0b;
+  border: 0;
+  font-weight: 700;
+}
+
+.profile-follow-button:hover {
+  background: #ff9583;
+}
+
+.liked-songs {
+  padding-top: 34px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.section-heading span {
+  color: #cbcbcb;
+}
+
+.liked-song-list {
+  display: grid;
+  gap: 8px;
+}
+
+.liked-song {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 18px;
+  border: 1px solid #302a2b;
+  color: #f4f1ed;
+  background: #000000;
+}
+
+.liked-song:hover {
+  background: #6464ff;
+}
+
+.liked-song small {
+  display: block;
+  margin-top: 4px;
+  color: #9c9b9c;
+}
+
+.profile-status {
+  padding: 40px;
+  color: #b9b9b9;
+}
+
+
+.music-feed {
+  width: 100%;
+
+  height: 100vh;
+  overflow-y: scroll;
+  
+
+  scroll-snap-type: y mandatory; 
+  scroll-behavior: smooth;
+}
+
+
+.music-feed::-webkit-scrollbar {
+  display: none;
+}
+
+
+.music-post {
+  width: 100%;
+  height: 100vh;
+  scroll-snap-align: start; 
+  flex-shrink: 0;
+  
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: linear-gradient(to bottom, #111111, #000000);
+  border-bottom: 1px solid #222222;
+  overflow: hidden; /* Varmistaa, ettei mikään valu laatikon yli */
+}
+
+
+.post-main-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 60px 20px;
+  box-sizing: border´´-box;
+  transition: height 0.3s ease; /* Sulava kutistuminen */
+}
+
+.post-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+
+}
+
+
+.music-icon {
+  font-size: 50px; /* Hieman pienempi ikoni */
+}
+
+
+.music-post.comments-open .post-main-content {
+  height: 50%;
+}
+
+
+.post-comments-section {
+  height: 50%;
+  background-color: #121212;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+  border-top: 1px solid #222222;
+}
+
+
+/* Kommenttiosion sisäiset simppelit tyylit */
+.comments-header h3 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  color: #aaaaaa;
+}
+
+.comments-list {
+  flex-grow: 1;
+  overflow-y: auto; /* Jos kommentteja on paljon, vain tämä lista skrollaa */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.comment-item {
+  font-size: 14px;
+  background-color: #1a1a1a;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: flex;       
+  
+  justify-content: space-between; /* Pushes text container left, button right */
+}
+.comment-text{
+  display: flex;
+  flex-direction: column;
+}
+
+.comment-author {
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.comment-like-btn {
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+
+}
+.btn-register {
+  background-color: #373737;
+  color: rgb(255, 63, 63);
+  border: none;
+
+  font-weight: bold;
+  font-size: 14px;
+
+  padding-left: 15px;
+  box-sizing: border-box;
+}
+
+/* Kommenttikenttä aivan alareunassa */
+.comment-form {
+  display: flex;
+  gap: 10px;
+}
+
+.comment-form input {
+  flex-grow: 1;
+  background-color: #222222;
+  border: 1px solid #333333;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.comment-form button {
+  background-color: #ffffff;
+  color: black;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+.simple-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Keskittää laatikon ruudulle */
+  background: #373737;
+  border: 2px solid #333333;
+  padding: 20px;
+  z-index: 999; /* Nostaa feedin päälle */
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.simple-modal input {
+  margin: 5px 0;
+  padding: 5px;
+}
+.simple-modal form {
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+
+.post-header { text-align: center; margin-top: 20px; }
+.post-title { margin: 0; font-size: 24px; }
+.post-artist { margin: 5px 0 0 0; color: #888888; }
+.post-center { display: flex; justify-content: center; align-items: center; flex-grow: 1; }
+.music-icon { font-size: 64px; }
+.post-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+.interaction-buttons { display: flex; flex-direction: column; gap: 15px; }
+.interaction-buttons button { background: none; border: none; font-size: 24px; cursor: pointer; }

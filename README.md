@@ -38,8 +38,8 @@ package.json   Backend and development scripts
 Create a `.env` file in the project root for the backend:
 
 ```env
-MONGO_URI=mongodb://127.0.0.1:27017/musicgoup
-JWT_SECRET=replace-with-a-long-random-secret
+MONGO_URI=relace-with-your-mongodb-uri
+JWT_SECRET=replace-with-a-secret
 PORT=5000
 FRONTEND_URL=http://localhost:5173
 NODE_ENV=development
